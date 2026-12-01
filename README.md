@@ -2,7 +2,7 @@
 
 > **Неофициальная сборка.** Основа — [Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) 1.9.9d (MIT).
 > Отличия: установка в `C:\Program Files\Zapret`, защита пути службы, значок в трее, исправленный debug-лог, русские инструкции.
-> FAQ, Secure DNS и описание стратегий — в [README оригинала](https://github.com/Flowseal/zapret-discord-youtube/blob/main/README.md).
+> FAQ, Secure DNS и описание стратегий — в [README оригинала 1.9.9d](https://github.com/Flowseal/zapret-discord-youtube/blob/1.9.9d/README.md).
 > Подробная русская инструкция: [ИНСТРУКЦИЯ.txt](ИНСТРУКЦИЯ.txt).
 
 Обход DPI без VPN и прокси. Трафик идёт напрямую к сайтам.
@@ -35,8 +35,8 @@
   Это нормально и так же устроены другие сборки zapret и GoodbyeDPI.
 - Рабочая копия лежит в `C:\Program Files\Zapret`. Обычный пользователь может только
   читать и запускать файлы. Заменить `winws.exe`, трей или скрипты без UAC нельзя.
-- Не ставьте сборку в Desktop, Downloads или `C:\Users\...` — там обычный пользователь
-  может писать, и защита теряется.
+- Не переносите установленную программу из `C:\Program Files\Zapret` в Desktop,
+  Downloads или `C:\Users\...` — там обычный пользователь может писать, и защита теряется.
 - Списки и логи лежат в `C:\Program Files\Zapret`. Свои домены добавляйте в
   `lists\list-general-user.txt`, исключения — в `lists\list-exclude-user.txt`
   (нужны права админа), затем перезапустите службу. Или правьте исходники и переустанавливайте.
@@ -51,9 +51,11 @@
 
 ```powershell
 git fetch upstream --tags
-git merge 1.10.4
+git merge 1.10.4        # пример: подставьте новый тег
 git push origin main
 ```
+
+Конфликты будут только там, где вы меняли: `service.bat`, `general (ALT12 TUNED).bat`, `README.md`.
 
 ## Удаление
 
@@ -81,3 +83,5 @@ git push origin main
 - `logs\` — рабочие логи; в git не входят.
 - Меняйте файлы в исходниках, затем запускайте `install_on_new_pc.cmd`.
 - `upstream` — оригинал Flowseal. Push в него отключён, чтобы случайно не отправить свои коммиты.
+- Перед релизом обновите номер в двух местах: `set "LOCAL_VERSION=..."` в `service.bat`
+  и `.service/version.txt` — workflow требует, чтобы тег совпадал с ними.

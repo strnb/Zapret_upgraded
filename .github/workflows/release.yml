@@ -28,7 +28,7 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y zip tar rar
+          sudo apt-get install -y zip tar
 
       - name: Prepare release bundle
         run: |
@@ -57,7 +57,6 @@ jobs:
           NAME="Zapret_upgraded-${{ github.event.inputs.tag }}"
 
           zip -qr "${NAME}.zip" "$NAME"
-          rar a -idq "${NAME}.rar" "$NAME"
           tar --owner=0 --group=0 -czf "${NAME}.tar.gz" "$NAME"
 
       - name: Print SHA256 checksums
@@ -66,7 +65,6 @@ jobs:
 
           sha256sum \
             "${NAME}.zip" \
-            "${NAME}.rar" \
             "${NAME}.tar.gz"
 
       - name: Create GitHub Release
@@ -76,5 +74,4 @@ jobs:
           name: ${{ github.event.inputs.tag }}
           files: |
             Zapret_upgraded-${{ github.event.inputs.tag }}.zip
-            Zapret_upgraded-${{ github.event.inputs.tag }}.rar
             Zapret_upgraded-${{ github.event.inputs.tag }}.tar.gz
