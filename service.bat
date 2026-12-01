@@ -387,9 +387,9 @@ chcp 437 > nul
 cls
 
 :: Set current version and URLs
-set "GITHUB_VERSION_URL=https://raw.githubusercontent.com/Flowseal/zapret-discord-youtube/main/.service/version.txt"
-set "GITHUB_RELEASE_URL=https://github.com/Flowseal/zapret-discord-youtube/releases/tag/"
-set "GITHUB_DOWNLOAD_URL=https://github.com/Flowseal/zapret-discord-youtube/releases/latest"
+set "GITHUB_VERSION_URL=https://raw.githubusercontent.com/strnb/Zapret_upgraded/main/.service/version.txt"
+set "GITHUB_RELEASE_URL=https://github.com/strnb/Zapret_upgraded/releases/tag/"
+set "GITHUB_DOWNLOAD_URL=https://github.com/strnb/Zapret_upgraded/releases/latest"
 
 :: Get the latest version from GitHub
 for /f "delims=" %%A in ('powershell -NoProfile -Command "(Invoke-WebRequest -Uri \"%GITHUB_VERSION_URL%\" -Headers @{\"Cache-Control\"=\"no-cache\"} -UseBasicParsing -TimeoutSec 5).Content.Trim()" 2^>nul') do set "GITHUB_VERSION=%%A"
@@ -902,25 +902,42 @@ chcp 437 > nul
 cls
 
 set "listFile=%~dp0lists\ipset-all.txt"
+set "backupFile=%listFile%.backup"
+set "tempFile=%TEMP%\zapret_ipset.txt"
 set "url=https://raw.githubusercontent.com/Flowseal/zapret-discord-youtube/refs/heads/main/.service/ipset-service.txt"
 
 echo Updating ipset-all...
 
+del /f /q "%tempFile%" 2>nul
+
 if exist "%SystemRoot%\System32\curl.exe" (
     curl --version | find "libcurl/7"
     if !errorlevel!==0 (
-        curl --ssl-no-revoke -L -o "%listFile%" "%url%"
+        curl -f --ssl-no-revoke -L -o "%tempFile%" "%url%"
     ) else (
-        curl --ssl-revoke-best-effort -L -o "%listFile%" "%url%"
+        curl -f --ssl-revoke-best-effort -L -o "%tempFile%" "%url%"
     )
+    if !errorlevel! neq 0 del /f /q "%tempFile%"
 ) else (
     powershell -NoProfile -Command ^
         "$url = '%url%';" ^
-        "$out = '%listFile%';" ^
-        "$dir = Split-Path -Parent $out;" ^
-        "if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null };" ^
+        "$out = '%tempFile%';" ^
         "$res = Invoke-WebRequest -Uri $url -TimeoutSec 10 -UseBasicParsing;" ^
-        "if ($res.StatusCode -eq 200) { $res.Content | Out-File -FilePath $out -Encoding UTF8 } else { exit 1 }"
+        "if ($res.StatusCode -eq 200) { [IO.File]::WriteAllText($out, $res.Content) } else { exit 1 }"
+)
+
+findstr /R /C:"^[0-9][0-9.]*/" "%tempFile%" >nul 2>&1
+if !errorlevel! neq 0 (
+    call :PrintRed "Failed to download ipset list"
+    pause
+    goto menu
+)
+
+findstr /C:"203.0.113.113/32" "%listFile%" >nul 2>&1
+if !errorlevel!==0 (
+    move /y "%tempFile%" "%backupFile%" >nul
+) else (
+    move /y "%tempFile%" "%listFile%" >nul
 )
 
 echo Finished
@@ -941,14 +958,16 @@ set "needsUpdate=0"
 
 echo Checking hosts file...
 
+del /f /q "%tempFile%" 2>nul
+
 if exist "%SystemRoot%\System32\curl.exe" (
-    curl -L -s -o "%tempFile%" "%hostsUrl%"
+    curl -f -L -s -o "%tempFile%" "%hostsUrl%"
 ) else (
     powershell -NoProfile -Command ^
         "$url = '%hostsUrl%';" ^
         "$out = '%tempFile%';" ^
         "$res = Invoke-WebRequest -Uri $url -TimeoutSec 10 -UseBasicParsing;" ^
-        "if ($res.StatusCode -eq 200) { $res.Content | Out-File -FilePath $out -Encoding UTF8 } else { exit 1 }"
+        "if ($res.StatusCode -eq 200) { [IO.File]::WriteAllText($out, $res.Content) } else { exit 1 }"
 )
 
 if not exist "%tempFile%" (

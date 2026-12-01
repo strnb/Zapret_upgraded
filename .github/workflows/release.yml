@@ -32,16 +32,19 @@ jobs:
 
       - name: Prepare release bundle
         run: |
-          NAME="zapret-discord-youtube-${{ github.event.inputs.tag }}"
+          NAME="Zapret_upgraded-${{ github.event.inputs.tag }}"
 
           mkdir "$NAME"
 
           cp -r bin "$NAME/"
           cp -r lists "$NAME/"
           cp -r utils "$NAME/"
+          cp -r tray "$NAME/"
           cp *.bat "$NAME/"
+          cp *.cmd "$NAME/"
 
           cp README.md "$NAME/"
+          cp ИНСТРУКЦИЯ.txt "$NAME/"
           cp LICENSE.txt "$NAME/"
 
           (
@@ -51,7 +54,7 @@ jobs:
 
       - name: Create archives
         run: |
-          NAME="zapret-discord-youtube-${{ github.event.inputs.tag }}"
+          NAME="Zapret_upgraded-${{ github.event.inputs.tag }}"
 
           zip -qr "${NAME}.zip" "$NAME"
           rar a -idq "${NAME}.rar" "$NAME"
@@ -59,7 +62,7 @@ jobs:
 
       - name: Print SHA256 checksums
         run: |
-          NAME="zapret-discord-youtube-${{ github.event.inputs.tag }}"
+          NAME="Zapret_upgraded-${{ github.event.inputs.tag }}"
 
           sha256sum \
             "${NAME}.zip" \
@@ -72,6 +75,6 @@ jobs:
           tag_name: ${{ github.event.inputs.tag }}
           name: ${{ github.event.inputs.tag }}
           files: |
-            zapret-discord-youtube-${{ github.event.inputs.tag }}.zip
-            zapret-discord-youtube-${{ github.event.inputs.tag }}.rar
-            zapret-discord-youtube-${{ github.event.inputs.tag }}.tar.gz
+            Zapret_upgraded-${{ github.event.inputs.tag }}.zip
+            Zapret_upgraded-${{ github.event.inputs.tag }}.rar
+            Zapret_upgraded-${{ github.event.inputs.tag }}.tar.gz

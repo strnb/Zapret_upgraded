@@ -26,6 +26,7 @@ robocopy "%~dp0utils" "%DEST%\utils" /E /NFL /NDL /NJH /NJS >nul
 copy /Y "%~dp0*.bat" "%DEST%\" >nul
 copy /Y "%~dp0set_strategy.cmd" "%DEST%\" >nul
 copy /Y "%~dp0uninstall.cmd" "%DEST%\" >nul
+copy /Y "%~dp0LICENSE.txt" "%DEST%\" >nul
 
 if not exist "%DEST%\bin\winws.exe" goto copy_error
 if not exist "%DEST%\lists\list-general.txt" goto copy_error
