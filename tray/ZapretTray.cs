@@ -140,6 +140,7 @@ namespace ZapretTray
         Process Winws()
         {
             Process[] ps = Process.GetProcessesByName("winws");
+            for (int i = 1; i < ps.Length; i++) ps[i].Dispose();
             return ps.Length > 0 ? ps[0] : null;
         }
 
@@ -161,10 +162,13 @@ namespace ZapretTray
 
         void Heartbeat()
         {
-            Process w = Winws();
-            string mem = w != null ? (w.WorkingSet64 / 1048576).ToString() : "-";
-            string pid = w != null ? w.Id.ToString() : "-";
-            Log("heartbeat state=" + GetState() + " winws_pid=" + pid + " mem_mb=" + mem);
+            string state = GetState();
+            using (Process w = Winws())
+            {
+                string mem = w != null ? (w.WorkingSet64 / 1048576).ToString() : "-";
+                string pid = w != null ? w.Id.ToString() : "-";
+                Log("heartbeat state=" + state + " winws_pid=" + pid + " mem_mb=" + mem);
+            }
         }
 
         void BuildStrategies()
@@ -194,7 +198,7 @@ namespace ZapretTray
             try
             {
                 string args = "/c \"\"" + helperPath + "\" \"" + strategy + "\"";
-                if (extra != "") args += " " + extra;
+                if (extra != "") args += " \"" + extra + "\"";
                 args += "\"";
                 ProcessStartInfo psi = new ProcessStartInfo("cmd.exe", args);
                 psi.UseShellExecute = false; psi.CreateNoWindow = true;
@@ -271,8 +275,8 @@ namespace ZapretTray
             ni.Text = title;
 
             string up = "";
-            Process w = Winws();
-            if (w != null) { try { TimeSpan t = DateTime.Now - w.StartTime; up = " аптайм " + ((int)t.TotalHours) + "ч " + t.Minutes + "м"; } catch (Exception) { } }
+            using (Process w = Winws())
+                if (w != null) { try { TimeSpan t = DateTime.Now - w.StartTime; up = " аптайм " + ((int)t.TotalHours) + "ч " + t.Minutes + "м"; } catch (Exception) { } }
 
             statusItem.Text = strat + ": " + (running ? "включён" : (st == "STOPPED" ? "выключен" : st)) + up + (dbg ? " [debug]" : "");
             toggleItem.Text = running ? "Выключить обход" : "Включить обход";

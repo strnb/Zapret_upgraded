@@ -1,5 +1,10 @@
 @echo off
 setlocal EnableDelayedExpansion
+:: Only the installed copy may change the SYSTEM service path.
+if /i not "%~dp0"=="%ProgramFiles%\Zapret\" (
+    echo Run install_on_new_pc.cmd first. Use "%ProgramFiles%\Zapret\set_strategy.cmd".
+    exit /b 1
+)
 set "SELFILE=%~1"
 set "EXTRA=%~2"
 call :game_switch_status
@@ -326,14 +331,20 @@ call :tcp_enable
 
 set ARGS=%args%
 call set "ARGS=%%ARGS:EXCL_MARK=^!%%"
-if not "%EXTRA%"=="" set "ARGS=%ARGS% %EXTRA%"
+if not "%EXTRA%"=="" set "ARGS=%ARGS% \"%EXTRA%\""
 echo Final args: !ARGS!
 set SRVCNAME=zapret
 
-net stop %SRVCNAME% >nul 2>&1
-sc delete %SRVCNAME% >nul 2>&1
-sc create %SRVCNAME% binPath= "\"%BIN_PATH%winws.exe\" !ARGS!" DisplayName= "zapret" start= auto
-sc description %SRVCNAME% "Zapret DPI bypass software"
+:: Update the existing service instead of deleting it, so recovery settings survive.
+sc query %SRVCNAME% >nul 2>&1
+if errorlevel 1 (
+    sc create %SRVCNAME% binPath= "\"%BIN_PATH%winws.exe\" !ARGS!" DisplayName= "zapret" start= auto
+    sc description %SRVCNAME% "Zapret DPI bypass software"
+) else (
+    net stop %SRVCNAME% >nul 2>&1
+    sc config %SRVCNAME% binPath= "\"%BIN_PATH%winws.exe\" !ARGS!"
+)
+sc failure %SRVCNAME% reset= 86400 actions= restart/5000/restart/10000/restart/30000 >nul
 sc start %SRVCNAME%
 for %%F in ("%SELFILE%") do set "filename=%%~nF"
 reg add "HKLM\System\CurrentControlSet\Services\zapret" /v zapret-discord-youtube /t REG_SZ /d "!filename!" /f

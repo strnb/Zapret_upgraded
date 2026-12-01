@@ -1,7 +1,7 @@
 ============================================================
   ZAPRET - ИНСТРУКЦИЯ
   Текущая стратегия: general (ALT12 TUNED)
-  Запасной вариант:  general (ALT12)
+  Запасной вариант:  general (ALT1) - (ALT12)
   Автозапуск в фоне при включении компьютера
 ============================================================
 
@@ -10,6 +10,8 @@
 -------------------------------
 - Служба Windows: zapret, тип запуска Автоматически (при загрузке ПК).
 - Работает в фоне под SYSTEM, без окна, до входа в систему.
+- Рабочая копия: C:\Program Files\Zapret. Обычный пользователь не может заменить
+  winws.exe, трей или скрипты без UAC. Папка исходников может быть где угодно.
 - Авто-восстановление: при падении winws служба перезапускается (5/10/30 сек).
 - Текущая стратегия: general (ALT12 TUNED) - тюненная копия рядом с оригиналом.
   Оригинал general (ALT12) НЕ изменён и служит запасным вариантом.
@@ -17,7 +19,8 @@
 - Значок в трее (ZapretTray): вкл/выкл, перезапуск, смена стратегии, логи.
 - Логирование без просадки: лёгкий лог всегда, тяжёлый debug только по требованию.
 - Системный прокси выключен, incy удалён; автозапуск AmneziaVPN отключён.
-- Бэкапы: backup\service-args-*.txt и backup\lists-* (для отката).
+- Бэкапы: backup\service-args-*.txt и backup\lists-* в папке исходников
+  (локально, в git не входят).
 
 
 КАК ПОЛЬЗОВАТЬСЯ
@@ -26,7 +29,7 @@
 Просто пользуйтесь Discord / YouTube / YouTube Music.
 Если приложение было открыто до установки - перезапустите его.
 
-Проверить: service.bat (от админа) -> 3 (Check Status),
+Проверить: "C:\Program Files\Zapret\service.bat" (от админа) -> 3 (Check Status),
 или: sc query zapret  (должно быть STATE : 4 RUNNING).
 
 
@@ -58,20 +61,20 @@
 
 СМЕНА СТРАТЕГИИ / ОТКАТ
 -----------------------
-- Через трей: меню "Стратегия" -> выбрать нужный .bat (служба переустановится).
-- Из командной строки (от админа):
-      set_strategy.cmd "general (ALT12).bat"        <- откат на оригинал
-      set_strategy.cmd "general (ALT12 TUNED).bat"  <- вернуть тюненную
+- Через трей: меню "Стратегия" -> выбрать нужный .bat (служба обновится).
+- Из командной строки (от админа), из папки установки:
+      "%ProgramFiles%\Zapret\set_strategy.cmd" "general (ALT12).bat"
+      "%ProgramFiles%\Zapret\set_strategy.cmd" "general (ALT12 TUNED).bat"
 - Если всё отвалилось: выберите запасной general (ALT12) в трее.
-- Бэкап аргументов службы: backup\service-args-*.txt.
+- Бэкап аргументов службы: backup\service-args-*.txt в папке исходников.
 
 
 КАК ОТКЛЮЧИТЬ / ВКЛЮЧИТЬ
 ------------------------
 - Временно: двойной клик по значку, или sc stop zapret / sc start zapret.
-- Полностью (убрать автозапуск): service.bat -> 2 (Remove Services).
-- Снова включить: service.bat -> 1 (Install Service) -> выбрать .bat,
-  или set_strategy.cmd "<имя>.bat".
+- Полностью (убрать автозапуск): "C:\Program Files\Zapret\service.bat" -> 2 (Remove Services).
+- Снова включить: "C:\Program Files\Zapret\service.bat" -> 1 (Install Service) -> выбрать .bat,
+  или "%ProgramFiles%\Zapret\set_strategy.cmd" "<имя>.bat".
 - Убрать только автозапуск значка: schtasks /Delete /TN "Zapret Tray" /F.
 
 
@@ -87,7 +90,7 @@
 ------------------------------------
   sc query zapret                          - статус
   sc stop zapret / sc start zapret         - остановить / запустить
-  set_strategy.cmd "<file>.bat"            - поставить стратегию
+  "%ProgramFiles%\Zapret\set_strategy.cmd" "<file>.bat"  - поставить стратегию
   tasklist /FI "IMAGENAME eq winws.exe"    - процесс обхода
   taskkill /IM winws.exe /F                - завершить процесс
 
