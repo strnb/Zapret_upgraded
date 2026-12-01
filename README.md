@@ -1,8 +1,8 @@
 # Zapret (Discord / YouTube / YouTube Music) — сборка с автозапуском
 
-> **Неофициальная сборка.** Основа — [Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) 1.9.9d (MIT).
+> **Неофициальная сборка.** Основа — [Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) 1.10.4 (MIT).
 > Отличия: установка в `C:\Program Files\Zapret`, защита пути службы, значок в трее, исправленный debug-лог, русские инструкции.
-> FAQ, Secure DNS и описание стратегий — в [README оригинала 1.9.9d](https://github.com/Flowseal/zapret-discord-youtube/blob/1.9.9d/README.md).
+> FAQ, Secure DNS и описание стратегий — в [README оригинала 1.10.4](https://github.com/Flowseal/zapret-discord-youtube/blob/1.10.4/README.md).
 > Подробная русская инструкция: [ИНСТРУКЦИЯ.txt](ИНСТРУКЦИЯ.txt).
 
 Обход DPI без VPN и прокси. Трафик идёт напрямую к сайтам.
@@ -28,6 +28,7 @@
 4. Папку исходников можно перенести или удалить — служба от неё не зависит.
 
 Стратегия по умолчанию — `general (ALT12 TUNED).bat`.
+Запасные: `general (ALT12).bat` (оригинал 1.10.4), `general (ALT13).bat`, `general (EXP).bat`.
 
 ## Безопасность
 
@@ -51,7 +52,7 @@
 
 ```powershell
 git fetch upstream --tags
-git merge 1.10.4        # пример: подставьте новый тег
+git merge 1.11.0        # пример: подставьте новый тег
 git push origin main
 ```
 
@@ -72,10 +73,10 @@ git push origin main
 
 ## Если не работает
 
-- Провайдер другой → смените стратегию в трее (например, `FAKE TLS AUTO`) и проверьте.
+- Провайдер другой → смените стратегию в трее (например, `FAKE TLS AUTO` или `ALT13`) и проверьте.
 - Отключите VPN и прокси — они конфликтуют.
 - Проверьте, что драйвер загрузился и антивирус не блокирует.
-- Диагностика: `C:\Program Files\Zapret\service.bat` → 10 (Diagnostics) / 11 (Tests).
+- Диагностика: `C:\Program Files\Zapret\service.bat` → 11 (Diagnostics) / 12 (Tests).
 
 ## Для разработки
 

@@ -49,7 +49,7 @@ jobs:
 
           (
             cd "$NAME"
-            find . -type f -exec sha256sum {} \;
+            find . -type f ! -name SHA256SUMS.txt -exec sha256sum {} \;
           ) > "$NAME/SHA256SUMS.txt"
 
       - name: Create archives

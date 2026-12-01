@@ -110,8 +110,8 @@
 - Смените стратегию в трее (например, general (FAKE TLS AUTO).bat).
 - Проверьте, что служба RUNNING и winws.exe есть в диспетчере задач.
 - Проверьте, что антивирус не блокирует winws.exe и WinDivert.
-- Диагностика: "C:\Program Files\Zapret\service.bat" -> 10 (Diagnostics).
-- Тесты стратегий: "C:\Program Files\Zapret\service.bat" -> 11 (Tests).
+- Диагностика: "C:\Program Files\Zapret\service.bat" -> 11 (Diagnostics).
+- Тесты стратегий: "C:\Program Files\Zapret\service.bat" -> 12 (Tests).
   Перед тестами остановите службу, после - запустите снова.
 
 
