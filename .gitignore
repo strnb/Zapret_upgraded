@@ -6,3 +6,18 @@
 
 .vscode/
 /build/
+
+# Runtime logs (created by the app)
+logs/*
+!logs/.gitkeep
+
+# Local rollback snapshots (lists + service args); keep locally, not in git
+backup/
+
+# OS junk
+Thumbs.db
+desktop.ini
+
+# Temp files
+*.tmp
+*.bak

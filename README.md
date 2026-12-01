@@ -1,3 +1,6 @@
+> **Это неофициальная сборка.** Основа: [Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) 1.9.9a (MIT).
+> Отличия: установка в `C:\Program Files\Zapret`, защита пути службы, значок в трее, исправленный debug-лог.
+> Русская инструкция: [ИНСТРУКЦИЯ.txt](ИНСТРУКЦИЯ.txt) и [README.txt](README.txt).
 <div align="center">
 
 # <img src="https://cdn-icons-png.flaticon.com/128/5968/5968756.png" height=28 /> <a href="https://github.com/Flowseal/">Flowseal</a><a href="https://github.com/Flowseal/zapret-discord-youtube">/zapret-discord-youtube</a> <img src="https://cdn-icons-png.flaticon.com/128/1384/1384060.png" height=28 />
